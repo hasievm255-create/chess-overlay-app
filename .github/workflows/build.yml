@@ -21,7 +21,8 @@ jobs:
       - name: Download Stockfish Android ARM64
         run: |
           mkdir -p app/src/main/jniLibs/arm64-v8a
-          curl -L -o stockfish.tar "https://github.com"
+          URL="https://github.com"
+          curl -L -o stockfish.tar "$URL"
           tar -xf stockfish.tar
           find . -type f -name "stockfish*" ! -name "*.tar" -exec mv {} app/src/main/jniLibs/arm64-v8a/libstockfish.so \;
           chmod +x app/src/main/jniLibs/arm64-v8a/libstockfish.so
